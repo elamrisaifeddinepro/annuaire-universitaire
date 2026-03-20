@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Annuaire universitaire</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">Annuaire universitaire</p>
+        <h2>Rechercher un membre facilement</h2>
+        <p class="hero-text">
+          Consultez les professeurs, auxiliaires et étudiants dans une interface claire,
+          rapide et adaptée à tous les utilisateurs.
+        </p>
+      </div>
+      <button id="btnToggleAdmin" class="btn btn-secondary">Administration</button>
+    </div>
+  </header>
+
+  <main class="container app-layout">
+    <section class="card search-card">
+      <h2>Recherche rapide</h2>
+      <p class="section-text">Recherchez par nom, prénom, email ou matricule.</p>
+
+      <div class="search-main">
+        <input id="q" class="input-lg" placeholder="Nom, prénom, email ou matricule" />
+        <button id="btnFind" class="btn btn-primary">Rechercher</button>
+      </div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="category">Catégorie</label>
+          <select id="category">
+            <option value="professeur">Professeur</option>
+            <option value="auxiliaire">Auxiliaire</option>
+            <option value="etudiant">Étudiant</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="domain">Domaine</label>
+          <select id="domain"></select>
+        </div>
+
+        <div class="field actions-inline">
+          <label>&nbsp;</label>
+          <div class="inline-buttons">
+            <button id="btnListCategory" class="btn btn-secondary">Par catégorie</button>
+            <button id="btnListDomain" class="btn btn-secondary">Par domaine</button>
+            <button id="btnReset" class="btn btn-ghost">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="notice">
+        Les membres en redlist sont masqués dans l’espace public.
+      </p>
+    </section>
+
+    <section class="quick-grid">
+      <article class="card quick-card">
+        <h3>Professeurs</h3>
+        <p>Consulter la liste complète des professeurs.</p>
+        <button class="btn btn-secondary quick-btn" data-category="professeur">Afficher</button>
+      </article>
+
+      <article class="card quick-card">
+        <h3>Auxiliaires</h3>
+        <p>Consulter la liste complète des auxiliaires.</p>
+        <button class="btn btn-secondary quick-btn" data-category="auxiliaire">Afficher</button>
+      </article>
+
+      <article class="card quick-card">
+        <h3>Étudiants</h3>
+        <p>Consulter la liste complète des étudiants.</p>
+        <button class="btn btn-secondary quick-btn" data-category="etudiant">Afficher</button>
+      </article>
+    </section>
+
+    <section class="card results-card">
+      <div class="results-header">
+        <div>
+          <h2>Résultats</h2>
+          <p id="status" class="section-text">Aucune recherche pour le moment.</p>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">🔎</div>
+        <h3>Aucun résultat affiché</h3>
+        <p>Lancez une recherche ou utilisez les filtres pour afficher les membres.</p>
+      </div>
+
+      <div class="tableWrap hidden" id="resultsWrap">
+        <table id="results">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Catégorie</th>
+              <th>Matricule</th>
+              <th>Email</th>
+              <th>Tél. bureau</th>
+              <th>Domaine</th>
+              <th class="admin-only-col hidden">ID</th>
+              <th class="admin-only-col hidden">Redlist</th>
+              <th class="admin-only-col hidden">Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="card admin-panel hidden">
+      <div class="admin-top">
+        <div>
+          <h2>Espace administrateur</h2>
+          <p class="section-text">Connectez-vous pour gérer l’annuaire.</p>
+        </div>
+        <button id="btnCloseAdmin" class="btn btn-ghost">Fermer</button>
+      </div>
+
+      <div class="admin-login">
+        <input id="adminPass" type="password" placeholder="Mot de passe administrateur" />
+        <button id="btnAdminLogin" class="btn btn-primary">Se connecter</button>
+        <button id="btnAdminLogout" class="btn btn-ghost hidden">Déconnexion</button>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab-list">Liste complète</button>
+          <button class="tab-btn" data-tab="tab-add">Ajouter un membre</button>
+        </div>
+
+        <div id="tab-list" class="tab-panel active">
+          <div class="panel-head">
+            <h3>Liste complète des membres</h3>
+            <button id="btnAdminList" class="btn btn-secondary">Actualiser la liste</button>
+          </div>
+          <p class="section-text">
+            Les boutons Modifier, Supprimer et Redlist sont disponibles directement dans le tableau.
+          </p>
+        </div>
+
+        <div id="tab-add" class="tab-panel">
+          <h3>Ajouter un membre</h3>
+          <div class="formGrid">
+            <div class="field">
+              <label for="a_nom">Nom</label>
+              <input id="a_nom" placeholder="Nom" />
+            </div>
+
+            <div class="field">
+              <label for="a_prenom">Prénom</label>
+              <input id="a_prenom" placeholder="Prénom" />
+            </div>
+
+            <div class="field">
+              <label for="a_categorie">Catégorie</label>
+              <select id="a_categorie">
+                <option value="professeur">Professeur</option>
+                <option value="auxiliaire">Auxiliaire</option>
+                <option value="etudiant">Étudiant</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="a_email">Email</label>
+              <input id="a_email" placeholder="Email" />
+            </div>
+
+            <div class="field">
+              <label for="a_domaine">Domaine</label>
+              <input id="a_domaine" placeholder="Domaine" />
+            </div>
+
+            <div class="field">
+              <label for="a_matricule">Matricule</label>
+              <input id="a_matricule" placeholder="Matricule (optionnel)" />
+            </div>
+
+            <div class="field">
+              <label for="a_tel">Téléphone bureau</label>
+              <input id="a_tel" placeholder="Téléphone bureau (optionnel)" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btnAdminAdd" class="btn btn-primary">Ajouter</button>
+            <button id="btnClearAddForm" class="btn btn-ghost">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
